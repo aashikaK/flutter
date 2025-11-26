@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:horizon/app_text_styles.dart';
+import 'package:horizon/signup.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -174,13 +175,26 @@ class _LoginScreenState extends State<LoginScreen> {
                 Text("Don't have an account?",style: AppTextStyle.poppinsMedium.copyWith(
                   fontSize: 16,
                   color: Colors.black,
-                ),),
-                  SizedBox(width: 8,),
-                  Text("Signup",style: AppTextStyle.poppinsMedium.copyWith(
-                    fontSize: 16,
-                    color: Colors.blue,
-                  ),),
-              ],)
+                ),),SizedBox(width: 8),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const SignUpScreen(),
+                        ),
+                      );
+                    },
+                    child: Text(
+                      'Sign Up',
+                      style: AppTextStyle.poppinsMedium.copyWith(
+                        color: Colors.blue,
+                        fontSize: 18,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
